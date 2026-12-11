@@ -47,6 +47,29 @@ describe('/api/link/ai', () => {
     }
   })
 
+  it('keeps Han characters in the fallback slug', async () => {
+    const runSpy = vi.spyOn(env.AI, 'run').mockRejectedValue(new Error('Workers AI unavailable'))
+    const toMarkdownSpy = vi.spyOn(env.AI, 'toMarkdown').mockRejectedValue(new Error('Markdown conversion unavailable'))
+
+    try {
+      const response = await fetchWithAuth(`/api/link/ai?url=${encodeURIComponent('https://example.com/中文文章')}`)
+      expect(response.status).toBe(200)
+
+      const data = await response.json() as { slug: string }
+      expect(data.slug).toBe('中文文章')
+
+      const mixedResponse = await fetchWithAuth(`/api/link/ai?url=${encodeURIComponent('https://example.com/中文-測試')}`)
+      expect(mixedResponse.status).toBe(200)
+
+      const mixedData = await mixedResponse.json() as { slug: string }
+      expect(mixedData.slug).toBe('中文-測試')
+    }
+    finally {
+      runSpy.mockRestore()
+      toMarkdownSpy.mockRestore()
+    }
+  })
+
   it('returns 400 when url parameter is missing', async () => {
     const response = await fetchWithAuth('/api/link/ai')
     expect(response.status).toBe(400)

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   isSameDashboardQuery,
   parseAnalysisQuery,
+  parseDashboardSlug,
   parseLinksQuery,
   parseRealtimeQuery,
   serializeAnalysisQuery,
@@ -196,5 +197,29 @@ describe('dashboard query comparison', () => {
   it('detects valueless and partially valueless query fields', () => {
     expect(isSameDashboardQuery({ unknown: null }, {})).toBe(false)
     expect(isSameDashboardQuery({ slugs: ['alpha', null] }, { slugs: ['alpha'] })).toBe(false)
+  })
+})
+
+describe('dashboard slug parsing', () => {
+  it('accepts Han slugs', () => {
+    expect(parseDashboardSlug('中文-測試')).toBe('中文-測試')
+    expect(parseDashboardSlug('中文')).toBe('中文')
+    expect(parseDashboardSlug('測試-123')).toBe('測試-123')
+  })
+
+  it('still accepts ASCII slugs', () => {
+    expect(parseDashboardSlug('example')).toBe('example')
+    expect(parseDashboardSlug('test-123')).toBe('test-123')
+  })
+
+  it('rejects invalid slugs', () => {
+    expect(parseDashboardSlug('a_b')).toBeUndefined()
+    expect(parseDashboardSlug('a b')).toBeUndefined()
+    expect(parseDashboardSlug('')).toBeUndefined()
+    expect(parseDashboardSlug(undefined)).toBeUndefined()
+  })
+
+  it('keeps Han slugs in analysis query state', () => {
+    expect(parseAnalysisQuery({ slugs: '中文-測試, example' }).slugs).toEqual(['example', '中文-測試'])
   })
 })

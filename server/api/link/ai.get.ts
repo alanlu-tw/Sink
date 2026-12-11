@@ -25,14 +25,22 @@ function fallbackSlug(event: H3Event, url: string): string {
   try {
     const urlObj = new URL(url)
     const pathSegments = urlObj.pathname.split('/').filter(Boolean)
-    source = pathSegments.at(-1) ?? urlObj.hostname
+    // URL pathname is percent-encoded, so decode the segment first or Han
+    // characters would arrive as %XX byte sequences.
+    const lastSegment = pathSegments.at(-1) ?? urlObj.hostname
+    try {
+      source = decodeURIComponent(lastSegment)
+    }
+    catch {
+      source = lastSegment
+    }
   }
   catch {
     source = 'link'
   }
 
   const sanitizedSlug = source
-    .replace(/[^A-Z0-9-]/gi, '-')
+    .replace(/[^\p{Script=Han}A-Z0-9-]/giu, '-')
     .slice(0, 50)
     .replace(/^-+|-+$/g, '') || 'link'
 

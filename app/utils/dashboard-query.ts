@@ -86,7 +86,7 @@ const DEFAULT_ANALYSIS_PRESET: AnalysisDatePreset = 'last-7d'
 const DEFAULT_REALTIME_WINDOW: RealtimeWindow = 'last-1h'
 const DEFAULT_LINK_STATUS: DashboardLinkStatusQuery = 'active'
 const DEFAULT_LINK_SORT: DashboardLinkSort = 'newest'
-const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/i
+const SLUG_PATTERN = /^[\p{Script=Han}a-zA-Z0-9]+(?:-[\p{Script=Han}a-zA-Z0-9]+)*$/u
 
 function firstQueryValue(value: DashboardQueryValue): string | undefined {
   const candidate = Array.isArray(value) ? value[0] : value
