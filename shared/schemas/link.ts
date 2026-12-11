@@ -203,8 +203,37 @@ export function parseLegacyKvLink(value: unknown, slug: string) {
   const link = value as Record<string, unknown>
   const now = Math.floor(Date.now() / 1000)
   const isEmpty = (field: unknown) => field === undefined || field === null || (typeof field === 'string' && !field.trim())
+  // Legacy KV records may store optional fields as null (older versions
+  // serialized every field). StoredLinkSchema treats optional fields as
+  // absent-only, so a null would fail validation and abort the whole
+  // KV-to-D1 migration on an otherwise valid record. Drop nulls before
+  // validation so they are treated as absent; non-null values are kept.
+  const nullableOptionalFields = [
+    'domain',
+    'comment',
+    'expiration',
+    'title',
+    'description',
+    'image',
+    'favicon',
+    'apple',
+    'google',
+    'cloaking',
+    'redirectWithQuery',
+    'disableOg',
+    'proxy',
+    'password',
+    'unsafe',
+    'geo',
+    'tags',
+  ] as const
+  const normalized: Record<string, unknown> = { ...link }
+  for (const field of nullableOptionalFields) {
+    if (normalized[field] === null)
+      delete normalized[field]
+  }
   return StoredLinkSchema.safeParse({
-    ...link,
+    ...normalized,
     id: isEmpty(link.id) ? nanoid(10)() : link.id,
     slug: isEmpty(link.slug) ? slug : link.slug,
     createdAt: isEmpty(link.createdAt) ? now : link.createdAt,
