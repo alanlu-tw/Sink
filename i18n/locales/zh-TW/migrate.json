@@ -72,7 +72,7 @@
         "tags_field": "選填，最多 10 個標籤，每個 1–32 個字元",
         "expiration_field": "選填，到期時間（Unix 秒），例如 1893456000（2030-01-01）；匯入時不要求必須是未來時間",
         "password_field": "選填，明文密碼，匯入時會再雜湊；不要貼上遮罩後的密碼",
-        "geo_field": "選填，國家代碼導向，例如 {\"TW\": \"https://example.com/tw\"}",
+        "geo_field": "選填，國家代碼導向，例如 TW -> https://example.com/tw",
         "optional_fields": "選填，cloaking、redirectWithQuery、disableOg、proxy 或 unsafe",
         "ids_field": "選填，id、createdAt、updatedAt；省略會自動產生"
       },

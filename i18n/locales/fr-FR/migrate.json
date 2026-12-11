@@ -94,7 +94,7 @@
         "tags_field": "Optional. Up to 10 tags, 1–32 characters each.",
         "expiration_field": "Optional. Expiry as Unix seconds, for example 1893456000 (2030-01-01). Import does not require it to be in the future.",
         "password_field": "Optional. Plain-text password, hashed on import. Never paste a masked password here.",
-        "geo_field": "Optional. Country-code redirects, for example {\"TW\": \"https://example.com/tw\"}.",
+        "geo_field": "Optional. Country-code redirects, for example TW -> https://example.com/tw.",
         "optional_fields": "Optional. cloaking, redirectWithQuery, disableOg, proxy, or unsafe.",
         "ids_field": "Optional. id, createdAt, and updatedAt. Omit them to auto-generate."
       }

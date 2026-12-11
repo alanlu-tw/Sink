@@ -94,7 +94,7 @@
         "tags_field": "选填，最多 10 个标签，每个 1–32 个字符",
         "expiration_field": "选填，到期时间（Unix 秒），例如 1893456000（2030-01-01）；导入时不要求必须是未来时间",
         "password_field": "选填，明文密码，导入时会再哈希；不要粘贴遮罩后的密码",
-        "geo_field": "选填，国家代码导向，例如 {\"TW\": \"https://example.com/tw\"}",
+        "geo_field": "选填，国家代码导向，例如 TW -> https://example.com/tw",
         "optional_fields": "选填，cloaking、redirectWithQuery、disableOg、proxy 或 unsafe",
         "ids_field": "选填，id、createdAt、updatedAt；省略会自动产生"
       }

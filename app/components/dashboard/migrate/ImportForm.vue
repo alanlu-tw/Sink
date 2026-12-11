@@ -62,7 +62,12 @@ function resetForm() {
     </CardHeader>
     <CardContent class="space-y-4">
       <div class="space-y-4 rounded-lg border bg-muted/30 p-4">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div
+          class="
+            flex flex-col gap-3
+            sm:flex-row sm:items-center sm:justify-between
+          "
+        >
           <div>
             <p class="font-medium">
               {{ $t('migrate.import.template.title') }}
@@ -84,80 +89,161 @@ function resetForm() {
           <p class="mt-2 text-sm text-muted-foreground">
             {{ $t('migrate.import.template.fields_description') }}
           </p>
-          <div class="mt-4 grid gap-4 md:grid-cols-2">
+          <div
+            class="
+              mt-4 grid gap-4
+              md:grid-cols-2
+            "
+          >
             <div class="space-y-3">
-              <p class="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+              <p
+                class="
+                  text-xs font-semibold tracking-wide text-muted-foreground
+                  uppercase
+                "
+              >
                 {{ $t('migrate.import.template.required_title') }}
               </p>
               <div>
-                <p class="font-medium">version</p>
-                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.version') }}</p>
+                <p class="font-medium">
+                  version
+                </p>
+                <p class="text-sm text-muted-foreground">
+                  {{ $t('migrate.import.template.version') }}
+                </p>
               </div>
               <div>
-                <p class="font-medium">links[].url</p>
-                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.url') }}</p>
+                <p class="font-medium">
+                  links[].url
+                </p>
+                <p class="text-sm text-muted-foreground">
+                  {{ $t('migrate.import.template.url') }}
+                </p>
               </div>
               <div>
-                <p class="font-medium">links[].slug</p>
-                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.slug') }}</p>
+                <p class="font-medium">
+                  links[].slug
+                </p>
+                <p class="text-sm text-muted-foreground">
+                  {{ $t('migrate.import.template.slug') }}
+                </p>
               </div>
             </div>
             <div class="space-y-3">
-              <p class="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+              <p
+                class="
+                  text-xs font-semibold tracking-wide text-muted-foreground
+                  uppercase
+                "
+              >
                 {{ $t('migrate.import.template.optional_title') }}
               </p>
               <div>
-                <p class="font-medium">links[].comment</p>
-                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.comment') }}</p>
+                <p class="font-medium">
+                  links[].comment
+                </p>
+                <p class="text-sm text-muted-foreground">
+                  {{ $t('migrate.import.template.comment') }}
+                </p>
               </div>
               <div>
-                <p class="font-medium">links[].title</p>
-                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.title_field') }}</p>
+                <p class="font-medium">
+                  links[].title
+                </p>
+                <p class="text-sm text-muted-foreground">
+                  {{ $t('migrate.import.template.title_field') }}
+                </p>
               </div>
               <div>
-                <p class="font-medium">links[].description</p>
-                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.description_field') }}</p>
+                <p class="font-medium">
+                  links[].description
+                </p>
+                <p class="text-sm text-muted-foreground">
+                  {{ $t('migrate.import.template.description_field') }}
+                </p>
               </div>
               <div>
-                <p class="font-medium">links[].image</p>
-                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.image_field') }}</p>
+                <p class="font-medium">
+                  links[].image
+                </p>
+                <p class="text-sm text-muted-foreground">
+                  {{ $t('migrate.import.template.image_field') }}
+                </p>
               </div>
               <div>
-                <p class="font-medium">links[].favicon</p>
-                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.favicon_field') }}</p>
+                <p class="font-medium">
+                  links[].favicon
+                </p>
+                <p class="text-sm text-muted-foreground">
+                  {{ $t('migrate.import.template.favicon_field') }}
+                </p>
               </div>
               <div>
-                <p class="font-medium">links[].apple / links[].google</p>
-                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.apple_field') }}</p>
-                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.google_field') }}</p>
+                <p class="font-medium">
+                  links[].apple / links[].google
+                </p>
+                <p class="text-sm text-muted-foreground">
+                  {{ $t('migrate.import.template.apple_field') }}
+                </p>
+                <p class="text-sm text-muted-foreground">
+                  {{ $t('migrate.import.template.google_field') }}
+                </p>
               </div>
               <div>
-                <p class="font-medium">links[].domain</p>
-                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.domain_field') }}</p>
+                <p class="font-medium">
+                  links[].domain
+                </p>
+                <p class="text-sm text-muted-foreground">
+                  {{ $t('migrate.import.template.domain_field') }}
+                </p>
               </div>
               <div>
-                <p class="font-medium">links[].tags</p>
-                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.tags_field') }}</p>
+                <p class="font-medium">
+                  links[].tags
+                </p>
+                <p class="text-sm text-muted-foreground">
+                  {{ $t('migrate.import.template.tags_field') }}
+                </p>
               </div>
               <div>
-                <p class="font-medium">links[].expiration</p>
-                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.expiration_field') }}</p>
+                <p class="font-medium">
+                  links[].expiration
+                </p>
+                <p class="text-sm text-muted-foreground">
+                  {{ $t('migrate.import.template.expiration_field') }}
+                </p>
               </div>
               <div>
-                <p class="font-medium">links[].password</p>
-                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.password_field') }}</p>
+                <p class="font-medium">
+                  links[].password
+                </p>
+                <p class="text-sm text-muted-foreground">
+                  {{ $t('migrate.import.template.password_field') }}
+                </p>
               </div>
               <div>
-                <p class="font-medium">links[].geo</p>
-                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.geo_field') }}</p>
+                <p class="font-medium">
+                  links[].geo
+                </p>
+                <p class="text-sm text-muted-foreground">
+                  {{ $t('migrate.import.template.geo_field') }}
+                </p>
               </div>
               <div>
-                <p class="font-medium">links[].cloaking / redirectWithQuery / disableOg / proxy / unsafe</p>
-                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.optional_fields') }}</p>
+                <p class="font-medium">
+                  links[].cloaking / redirectWithQuery / disableOg / proxy / unsafe
+                </p>
+                <p class="text-sm text-muted-foreground">
+                  {{ $t('migrate.import.template.optional_fields') }}
+                </p>
               </div>
               <div>
-                <p class="font-medium">links[].id / createdAt / updatedAt</p>
-                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.ids_field') }}</p>
+                <p class="font-medium">
+                  links[].id / createdAt / updatedAt
+                </p>
+                <p class="text-sm text-muted-foreground">
+                  {{ $t('migrate.import.template.ids_field') }}
+                </p>
               </div>
             </div>
           </div>
