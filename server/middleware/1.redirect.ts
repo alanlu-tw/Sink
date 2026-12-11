@@ -69,7 +69,13 @@ function isHttpUrl(url: string): boolean {
 }
 
 export default eventHandler(async (event) => {
-  const { pathname: slug } = parsePath(event.path.replace(/^\/|\/$/g, ''))
+  let rawPath = event.path
+  try {
+    rawPath = decodeURIComponent(event.path)
+  }
+  catch { /* keep the raw path when decoding fails */ }
+
+  const { pathname: slug } = parsePath(rawPath.replace(/^\/|\/$/g, ''))
   const { slugRegex, reserveSlug } = useAppConfig()
   const { linkCacheTtl, caseSensitive, redirectWithQuery, redirectStatusCode, redirectNoStore, disableOg } = useRuntimeConfig(event)
   const runtimeConfig = useRuntimeConfig(event)
@@ -78,7 +84,7 @@ export default eventHandler(async (event) => {
   const homeURL = runtimeConfig.public.homeURL || runtimeConfig.homeURL
   const { cloudflare } = event.context
 
-  if (event.path === '/' && homeURL)
+  if (!slug && homeURL)
     return sendRedirect(event, homeURL)
 
   const { notFoundRedirect } = useRuntimeConfig(event)
