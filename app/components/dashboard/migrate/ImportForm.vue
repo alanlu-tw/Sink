@@ -1,5 +1,8 @@
 <script setup lang="ts">
+import type { ImportData } from '#shared/schemas/import'
 import { AlertCircle, CheckCircle, Download, SkipForward, Upload, XCircle } from '@lucide/vue'
+import { createExportFilename } from '#shared/utils/export-file'
+import { saveAsJson } from '@/utils/file'
 
 const { previewMode } = useRuntimeConfig().public
 const fileInput = useTemplateRef<HTMLInputElement>('fileInput')
@@ -18,6 +21,21 @@ const {
   downloadFailedItems,
   reset,
 } = useLinkImport()
+
+const importTemplateData = {
+  version: '1.0',
+  links: [
+    {
+      url: 'https://example.com',
+      slug: 'example',
+      comment: '',
+    },
+  ],
+} satisfies Pick<ImportData, 'version' | 'links'>
+
+function downloadTemplate() {
+  saveAsJson(importTemplateData, createExportFilename('sink-import-template', 'json'))
+}
 
 function handleFileSelect(event: Event) {
   const input = event.target as HTMLInputElement
@@ -40,6 +58,72 @@ function resetForm() {
       <CardDescription>{{ $t('migrate.import.description') }}</CardDescription>
     </CardHeader>
     <CardContent class="space-y-4">
+      <div class="space-y-4 rounded-lg border bg-muted/30 p-4">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p class="font-medium">
+              {{ $t('migrate.import.template.title') }}
+            </p>
+            <p class="text-sm text-muted-foreground">
+              {{ $t('migrate.import.template.description') }}
+            </p>
+          </div>
+          <Button variant="outline" size="sm" @click="downloadTemplate">
+            <Download class="mr-2 size-4" />
+            {{ $t('migrate.import.template.button') }}
+          </Button>
+        </div>
+
+        <details class="rounded-md border bg-background/70 p-3">
+          <summary class="cursor-pointer text-sm font-medium">
+            {{ $t('migrate.import.template.fields_title') }}
+          </summary>
+          <p class="mt-2 text-sm text-muted-foreground">
+            {{ $t('migrate.import.template.fields_description') }}
+          </p>
+          <div class="mt-4 grid gap-4 md:grid-cols-2">
+            <div class="space-y-3">
+              <p class="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                {{ $t('migrate.import.template.required_title') }}
+              </p>
+              <div>
+                <p class="font-medium">version</p>
+                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.version') }}</p>
+              </div>
+              <div>
+                <p class="font-medium">links[].url</p>
+                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.url') }}</p>
+              </div>
+              <div>
+                <p class="font-medium">links[].slug</p>
+                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.slug') }}</p>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <p class="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                {{ $t('migrate.import.template.optional_title') }}
+              </p>
+              <div>
+                <p class="font-medium">links[].comment</p>
+                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.comment') }}</p>
+              </div>
+              <div>
+                <p class="font-medium">links[].title</p>
+                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.title_field') }}</p>
+              </div>
+              <div>
+                <p class="font-medium">links[].description</p>
+                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.description_field') }}</p>
+              </div>
+              <div>
+                <p class="font-medium">links[].expiration / cloaking / redirectWithQuery / password / geo</p>
+                <p class="text-sm text-muted-foreground">{{ $t('migrate.import.template.optional_fields') }}</p>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
       <div v-if="!parsedData && !parseError && !importResult">
         <FieldLabel for="links-import-file" class="mb-2">
           {{ $t('migrate.import.dropzone') }}
