@@ -4,10 +4,18 @@ const slugValidator = SlugSchema
 
 export default eventHandler(async (event) => {
   const R2 = requireR2Bucket(event.context.cloudflare.env)
-  const key = getRouterParam(event, 'key')
+  const rawKey = getRouterParam(event, 'key')
 
-  if (!key) {
+  if (!rawKey) {
     throw createError({ status: 400, statusText: 'Key is required' })
+  }
+
+  let key: string
+  try {
+    key = decodeURIComponent(rawKey)
+  }
+  catch {
+    throw createError({ status: 400, statusText: 'Invalid path encoding' })
   }
 
   // Only allow access to images/ path
