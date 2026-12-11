@@ -71,6 +71,32 @@
         "invalid_format": "Format de fichier invalide. Veuillez utiliser un fichier exporté depuis Sink.",
         "parse_error": "Échec de l'analyse du fichier",
         "batch_failed": "Ce lot d’importation a échoué."
+      },
+      "template": {
+        "title": "Download Import Template",
+        "description": "Download an editable JSON template with the comment field included.",
+        "button": "Download Template",
+        "fields_title": "Field Guide",
+        "fields_description": "Expand to see what each field does before you prepare your import file.",
+        "required_title": "Required Fields",
+        "optional_title": "Optional Fields",
+        "version": "Format version. Keep it as 1.0, or omit it — a bare array of links is also accepted.",
+        "url": "Required. The destination URL for the short link.",
+        "slug": "Required. The short link slug to use after import. An empty slug does not auto-generate on import.",
+        "comment": "Optional. A note or remark.",
+        "title_field": "Optional. Display title.",
+        "description_field": "Optional. Description text.",
+        "image_field": "Optional. Preview image URL.",
+        "favicon_field": "Optional. Browser tab icon URL.",
+        "apple_field": "Optional. Apple App Store redirect URL.",
+        "google_field": "Optional. Google Play Store redirect URL.",
+        "domain_field": "Optional. Restrict the short link to one domain host.",
+        "tags_field": "Optional. Up to 10 tags, 1–32 characters each.",
+        "expiration_field": "Optional. Expiry as Unix seconds, for example 1893456000 (2030-01-01). Import does not require it to be in the future.",
+        "password_field": "Optional. Plain-text password, hashed on import. Never paste a masked password here.",
+        "geo_field": "Optional. Country-code redirects, for example {\"TW\": \"https://example.com/tw\"}.",
+        "optional_fields": "Optional. cloaking, redirectWithQuery, disableOg, proxy, or unsafe.",
+        "ids_field": "Optional. id, createdAt, and updatedAt. Omit them to auto-generate."
       }
     }
   }

@@ -71,6 +71,32 @@
         "invalid_format": "文件格式无效，请使用从 Sink 导出的文件",
         "parse_error": "文件解析失败",
         "batch_failed": "此批链接导入失败。"
+      },
+      "template": {
+        "title": "下载导入模板",
+        "description": "先下载可直接编辑的 JSON 样本，已包含 comment 字段。",
+        "button": "下载模板",
+        "fields_title": "字段说明",
+        "fields_description": "点开查看各字段用途，方便你整理要导入的资料。",
+        "required_title": "必填字段",
+        "optional_title": "选填字段",
+        "version": "格式版本，请保留 1.0；也可以省略，裸数组格式也接受。",
+        "url": "必填，短网址要指向的目标网址",
+        "slug": "必填，导入后使用的短网址 slug；留空不会自动产生。",
+        "comment": "选填，备注说明",
+        "title_field": "选填，显示标题",
+        "description_field": "选填，描述文字",
+        "image_field": "选填，预览图片网址",
+        "favicon_field": "选填，浏览器分页图标网址",
+        "apple_field": "选填，Apple App Store 导向网址",
+        "google_field": "选填，Google Play 商店导向网址",
+        "domain_field": "选填，限制短网址只在单一域名生效",
+        "tags_field": "选填，最多 10 个标签，每个 1–32 个字符",
+        "expiration_field": "选填，到期时间（Unix 秒），例如 1893456000（2030-01-01）；导入时不要求必须是未来时间",
+        "password_field": "选填，明文密码，导入时会再哈希；不要粘贴遮罩后的密码",
+        "geo_field": "选填，国家代码导向，例如 {\"TW\": \"https://example.com/tw\"}",
+        "optional_fields": "选填，cloaking、redirectWithQuery、disableOg、proxy 或 unsafe",
+        "ids_field": "选填，id、createdAt、updatedAt；省略会自动产生"
       }
     }
   }
